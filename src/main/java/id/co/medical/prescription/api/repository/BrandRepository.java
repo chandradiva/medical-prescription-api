@@ -17,10 +17,11 @@ public interface BrandRepository extends JpaRepository<Brand, UUID> {
             SELECT br FROM Brand br
             WHERE
                 br.pharmacyId = :pharmacyId AND
+                br.status <> id.co.medical.prescription.api.util.Status.DELETED AND
                 (
                     :keyword IS NULL OR
-                    br.code LIKE %:keyword% OR
-                    br.name LIKE %:keyword%
+                    LOWER(br.code) LIKE %:keyword% OR
+                    LOWER(br.name) LIKE %:keyword%
                 )
             """)
     Page<Brand> getListPageable(
