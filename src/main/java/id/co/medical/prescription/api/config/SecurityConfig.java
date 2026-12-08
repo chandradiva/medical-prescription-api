@@ -37,7 +37,8 @@ public class SecurityConfig {
             "/auth/login",
             "/auth/refresh",
             "/error",
-            "/users/register"
+            "/users/register",
+            "/lovs/**"
     };
 
     private final JwtService jwtService;
