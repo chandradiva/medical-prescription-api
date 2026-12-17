@@ -1,5 +1,6 @@
 package id.co.medical.prescription.api.dto.response;
 
+import id.co.medical.prescription.api.util.DosageInstruction;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,7 +17,7 @@ public class PatientPrescriptionResponseDto {
     private Integer total;
     private Integer signaPerDay;
     private Integer dosePerUnit;
-    private String dosageInstruction;
+    private DosageInstruction dosageInstruction;
     private String signa;
 
 }

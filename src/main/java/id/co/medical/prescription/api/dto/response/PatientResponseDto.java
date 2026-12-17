@@ -1,6 +1,7 @@
 package id.co.medical.prescription.api.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import id.co.medical.prescription.api.util.Gender;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,7 +17,7 @@ public class PatientResponseDto extends ParentResponseDto {
     private String medicalRecordNo;
     private String nik;
     private String fullName;
-    private String gender;
+    private Gender gender;
     private String pob;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")

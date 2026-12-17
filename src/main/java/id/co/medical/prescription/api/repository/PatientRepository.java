@@ -21,7 +21,7 @@ public interface PatientRepository extends JpaRepository<Patient, UUID> {
                 pat.status <> id.co.medical.prescription.api.util.Status.DELETED AND
                 (
                     :keyword IS NULL OR
-                    LOWER(pat.medical_record_no) LIKE %:keyword% OR
+                    LOWER(pat.medicalRecordNo) LIKE %:keyword% OR
                     LOWER(pat.nik) LIKE %:keyword% OR
                     LOWER(pat.fullName) LIKE %:keyword%
                 )

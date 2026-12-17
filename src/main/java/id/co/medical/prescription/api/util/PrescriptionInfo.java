@@ -11,7 +11,7 @@ public enum PrescriptionInfo {
     private String value;
 
     @JsonValue
-    private String getValue() {
+    public String getValue() {
         return value;
     }
 

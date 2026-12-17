@@ -78,6 +78,7 @@ public class PatientRegistrationService {
                 .pharmacyId(request.getPharmacyId())
                 .doctorId(request.getDoctorId())
                 .patientId(request.getPatientId())
+                .registrationDate(request.getRegistrationDate())
                 .registrationNo(request.getRegistrationNo())
                 .registrationType(request.getRegistrationType())
                 .prescriptionInfo(request.getPrescriptionInfo())
@@ -99,14 +100,14 @@ public class PatientRegistrationService {
             List<PatientPrescription> prescriptions = new ArrayList<>();
             for (PatientPrescriptionRequestDto obj : request.getPrescriptions()) {
                 prescriptions.add(PatientPrescription.builder()
-                                .id(UUID.randomUUID())
-                                .registrationId(id)
-                                .medicationId(obj.getMedicationId())
-                                .qty(obj.getQty())
-                                .total(obj.getTotal())
-                                .signaPerDay(obj.getSignaPerDay())
-                                .dosePerUnit(obj.getDosePerUnit())
-                                .dosageInstruction(obj.getDosageInstruction())
+                        .id(UUID.randomUUID())
+                        .registrationId(id)
+                        .medicationId(obj.getMedicationId())
+                        .qty(obj.getQty())
+                        .total(obj.getTotal())
+                        .signaPerDay(obj.getSignaPerDay())
+                        .dosePerUnit(obj.getDosePerUnit())
+                        .dosageInstruction(obj.getDosageInstruction())
                         .build());
             }
 
@@ -114,6 +115,71 @@ public class PatientRegistrationService {
         }
 
         return transform(savedRegistration);
+    }
+
+    public PatientRegistrationResponseDto update(PatientRegistrationRequestDto request, UserPrincipal principal) {
+        PatientRegistration registration = findById(request.getId());
+        if (registration == null) return null;
+
+        registration.setDoctorId(request.getDoctorId());
+        registration.setPatientId(request.getPatientId());
+        registration.setRegistrationDate(request.getRegistrationDate());
+        registration.setRegistrationType(request.getRegistrationType());
+        registration.setPrescriptionInfo(request.getPrescriptionInfo());
+        registration.setMedicationTotalQty(request.getMedicationTotalQty());
+        registration.setRemarks(request.getRemarks());
+        registration.setRegistrationFee(request.getRegistrationFee());
+        registration.setPaymentType(request.getPaymentType());
+        registration.setPaymentAmount(request.getPaymentAmount());
+        registration.setRegistrationStatus(request.getRegistrationStatus());
+        registration.setPrescriptionStatus(request.getPrescriptionStatus());
+        registration.setPatientInfo(request.getPatientInfo());
+        registration.setUpdatedDate(LocalDateTime.now());
+        registration.setUpdatedById(principal.getId());
+
+        PatientRegistration updatedRegistration = patientRegistrationRepo.save(registration);
+
+        if (!request.getPrescriptions().isEmpty()) {
+            List<PatientPrescription> prescriptions = new ArrayList<>();
+            for (PatientPrescriptionRequestDto obj : request.getPrescriptions()) {
+                prescriptions.add(PatientPrescription.builder()
+                        .id(UUID.randomUUID())
+                        .registrationId(request.getId())
+                        .medicationId(obj.getMedicationId())
+                        .qty(obj.getQty())
+                        .total(obj.getTotal())
+                        .signaPerDay(obj.getSignaPerDay())
+                        .dosePerUnit(obj.getDosePerUnit())
+                        .dosageInstruction(obj.getDosageInstruction())
+                        .build());
+            }
+
+            if (!prescriptions.isEmpty()) {
+                patientPrescriptionRepo.deleteByRegistrationId(request.getId());
+                patientPrescriptionRepo.saveAll(prescriptions);
+            }
+        }
+
+        return transform(updatedRegistration);
+    }
+
+    public PatientRegistrationResponseDto getById(UUID id) {
+        return transform(findById(id));
+    }
+
+    public void deleteById(UUID id, UserPrincipal principal) {
+        PatientRegistration registration = findById(id);
+        if (registration == null) return;
+
+        registration.setStatus(Status.DELETED);
+        registration.setUpdatedDate(LocalDateTime.now());
+        registration.setUpdatedById(principal.getId());
+
+        patientRegistrationRepo.save(registration);
+    }
+
+    private PatientRegistration findById(UUID id) {
+        return patientRegistrationRepo.findById(id).orElse(null);
     }
 
     private PatientRegistrationResponseDto transform(PatientRegistration registration) {

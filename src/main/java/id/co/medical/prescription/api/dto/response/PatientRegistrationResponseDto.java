@@ -1,5 +1,6 @@
 package id.co.medical.prescription.api.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import id.co.medical.prescription.api.util.PrescriptionInfo;
 import id.co.medical.prescription.api.util.PrescriptionStatus;
 import id.co.medical.prescription.api.util.RegistrationStatus;
@@ -20,7 +21,10 @@ public class PatientRegistrationResponseDto extends ParentResponseDto {
     private UUID doctorId;
     private UUID patientId;
     private String registrationNo;
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy HH:mm:ss")
     private LocalDateTime registrationDate;
+
     private RegistrationType registrationType;
     private PrescriptionInfo prescriptionInfo;
     private Integer medicationTotalQty;

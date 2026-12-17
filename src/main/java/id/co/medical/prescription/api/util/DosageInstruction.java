@@ -10,7 +10,7 @@ public enum DosageInstruction {
     private String value;
 
     @JsonValue
-    private String getValue() {
+    public String getValue() {
         return value;
     }
 
