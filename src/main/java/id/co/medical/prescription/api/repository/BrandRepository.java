@@ -20,7 +20,7 @@ public interface BrandRepository extends JpaRepository<Brand, UUID> {
                 br.pharmacyId = :pharmacyId AND
                 br.status <> id.co.medical.prescription.api.util.Status.DELETED AND
                 (
-                    :keyword IS NULL OR 
+                    :keyword IS NULL OR
                     LOWER(br.code) LIKE %:keyword% OR
                     LOWER(br.name) LIKE %:keyword%
                 )
@@ -38,6 +38,6 @@ public interface BrandRepository extends JpaRepository<Brand, UUID> {
                 br.status <> id.co.medical.prescription.api.util.Status.DELETED
             ORDER BY br.name ASC
             """)
-    List<Brand> getListActiveBrand(@Param("pharmacyId") UUID pharmacyId);
+    List<Brand> getListActive(@Param("pharmacyId") UUID pharmacyId);
 
 }

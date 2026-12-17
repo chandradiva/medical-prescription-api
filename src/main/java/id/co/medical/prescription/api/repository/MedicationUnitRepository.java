@@ -29,13 +29,12 @@ public interface MedicationUnitRepository extends JpaRepository<MedicationUnit, 
             @Param("pharmacyId") UUID pharmacyId,
             @Param("keyword") String keyword,
             Pageable pageable);
-
     @Query("""
             SELECT mu FROM MedicationUnit mu
             WHERE
                 mu.pharmacyId = :pharmacyId AND
                 mu.status <> id.co.medical.prescription.api.util.Status.DELETED
             """)
-    List<MedicationUnit> getList(@Param("pharmacyId") UUID pharmacyId);
+    List<MedicationUnit> getListActive(@Param("pharmacyId") UUID pharmacyId);
 
 }

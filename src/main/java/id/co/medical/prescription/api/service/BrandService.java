@@ -99,7 +99,7 @@ public class BrandService {
     }
 
     public List<BrandResponseDto> getList(UUID pharmacyId) {
-        List<Brand> brands = brandRepo.getListActiveBrand(pharmacyId);
+        List<Brand> brands = brandRepo.getListActive(pharmacyId);
         if (brands.isEmpty()) return null;
 
         return brands.stream()

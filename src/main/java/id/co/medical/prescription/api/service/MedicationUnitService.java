@@ -98,7 +98,7 @@ public class MedicationUnitService {
     }
 
     public List<MedicationUnitResponseDto> getList(UUID pharmacyId) {
-        List<MedicationUnit> units = medicationUnitRepo.getList(pharmacyId);
+        List<MedicationUnit> units = medicationUnitRepo.getListActive(pharmacyId);
         if (units.isEmpty()) return null;
 
         return units.stream()
